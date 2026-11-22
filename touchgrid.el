@@ -361,7 +361,7 @@
 
 (defun touchgrid--torrent ()
   (touchgrid--emacs-focus)
-  (call-interactively 'movie-find-torrent))
+  (movie-jump-to-directory "/tv/torrent/"))
 
 (defun touchgrid--play-current ()
   (touchgrid--emacs-focus)
