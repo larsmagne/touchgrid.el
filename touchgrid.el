@@ -36,7 +36,7 @@
      ("emacs"
       (reload      enter        prev  torrent     play-current )
       (last-seen   none         none  none        tv-series )
-      (delete      none         one-window  none  undelete  ) 
+      (delete      none         refresh  none  undelete  ) 
       (grid        none         none  none        none      )
       (keyboard    exit         next  sort        play      ))
      ("keyboard"
@@ -306,12 +306,13 @@
   (setq touchgrid--state "mpv")
   (unwind-protect
       (call-interactively 'movie-play-best-file)
-    (setq touchgrid--state "emacs")
+    ;;(setq touchgrid--state "emacs")
     (touchgrid--remove-grid)))
 
-(defun touchgrid--one-window ()
+(defun touchgrid--refresh ()
   (touchgrid--emacs-focus)
-  (delete-other-windows))
+  (delete-other-windows)
+  (movie-rescan))
 
 (defun touchgrid--delete ()
   (touchgrid--emacs-focus)
